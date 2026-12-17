@@ -51,3 +51,10 @@ INNER JOIN order_items ON orders.order_id = order_items.order_id
 INNER JOIN menu_items ON order_items.menu_id = menu_items.menu_id
 WHERE menu_items.name = '아메리카노'
 ORDER BY orders.order_id;
+
+-- 09. 고객별로 주문 번호를 세어 주문 횟수가 많은 순으로 조회합니다. 주문이 없으면 0건으로 표시합니다.
+SELECT customers.customer_id, customers.name, COUNT(orders.order_id) AS order_count
+FROM customers
+LEFT JOIN orders ON customers.customer_id = orders.customer_id
+GROUP BY customers.customer_id, customers.name
+ORDER BY order_count DESC, customers.customer_id;
