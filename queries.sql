@@ -3,3 +3,9 @@ SELECT name, price
 FROM menu_items
 WHERE price <= 4000
 ORDER BY price ASC, menu_id ASC;
+
+-- 02. 가장 최근에 접수한 주문 5건을 최신순으로 조회합니다.
+SELECT order_id, customer_id, ordered_at
+FROM orders
+ORDER BY ordered_at DESC, order_id DESC
+LIMIT 5;  -- SQLite에서 결과를 최대 5행으로 제한합니다.
