@@ -1,0 +1,3 @@
+customer_id|name
+10|임다은
+11|신예린

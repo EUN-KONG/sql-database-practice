@@ -35,3 +35,10 @@ SELECT order_items.order_id, menu_items.name AS menu_name, order_items.quantity,
 FROM order_items
 INNER JOIN menu_items ON order_items.menu_id = menu_items.menu_id
 ORDER BY order_items.order_id, order_items.menu_id;
+
+-- 07. 모든 고객에 주문을 연결한 뒤, 주문 번호가 없는 고객만 조회합니다.
+SELECT customers.customer_id, customers.name
+FROM customers
+LEFT JOIN orders ON customers.customer_id = orders.customer_id
+WHERE orders.order_id IS NULL
+ORDER BY customers.customer_id;
