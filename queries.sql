@@ -9,3 +9,9 @@ SELECT order_id, customer_id, ordered_at
 FROM orders
 ORDER BY ordered_at DESC, order_id DESC
 LIMIT 5;  -- SQLite에서 결과를 최대 5행으로 제한합니다.
+
+-- 03. 이름에 '라테'가 들어가는 메뉴와 가격을 검색합니다.
+SELECT name, price
+FROM menu_items
+WHERE name LIKE '%라테%'
+ORDER BY menu_id;
