@@ -65,3 +65,16 @@ FROM menu_items
 INNER JOIN order_items ON menu_items.menu_id = order_items.menu_id
 GROUP BY menu_items.menu_id, menu_items.name
 ORDER BY total_sales DESC, menu_items.menu_id;
+
+-- 11. 주문한 고객별로 한 번에 평균 몇 개의 상품을 주문했는지 조회합니다.
+-- 먼저 한 주문에 담긴 여러 메뉴의 수량을 더한 뒤 고객별 평균을 구합니다.
+SELECT customers.name, AVG(order_totals.quantity) AS avg_items_per_order
+FROM customers
+INNER JOIN (
+    SELECT orders.customer_id, orders.order_id, SUM(order_items.quantity) AS quantity
+    FROM orders
+    INNER JOIN order_items ON orders.order_id = order_items.order_id
+    GROUP BY orders.customer_id, orders.order_id
+) AS order_totals ON customers.customer_id = order_totals.customer_id
+GROUP BY customers.customer_id, customers.name
+ORDER BY customers.customer_id;
