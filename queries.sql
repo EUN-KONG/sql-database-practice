@@ -58,3 +58,10 @@ FROM customers
 LEFT JOIN orders ON customers.customer_id = orders.customer_id
 GROUP BY customers.customer_id, customers.name
 ORDER BY order_count DESC, customers.customer_id;
+
+-- 10. 메뉴별로 판매 수량에 주문 당시 단가를 곱한 금액을 합산해 매출이 높은 순으로 조회합니다.
+SELECT menu_items.name, SUM(order_items.quantity * order_items.unit_price) AS total_sales
+FROM menu_items
+INNER JOIN order_items ON menu_items.menu_id = order_items.menu_id
+GROUP BY menu_items.menu_id, menu_items.name
+ORDER BY total_sales DESC, menu_items.menu_id;
