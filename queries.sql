@@ -28,3 +28,10 @@ SELECT orders.order_id, customers.name AS customer_name, orders.ordered_at
 FROM orders
 INNER JOIN customers ON orders.customer_id = customers.customer_id
 ORDER BY orders.order_id;
+
+-- 06. 주문별로 메뉴 이름과 수량을 조회하고, 수량에 주문 당시 단가를 곱해 금액을 계산합니다.
+SELECT order_items.order_id, menu_items.name AS menu_name, order_items.quantity,
+       order_items.quantity * order_items.unit_price AS amount
+FROM order_items
+INNER JOIN menu_items ON order_items.menu_id = menu_items.menu_id
+ORDER BY order_items.order_id, order_items.menu_id;
