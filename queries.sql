@@ -90,3 +90,9 @@ UPDATE menu_items
 SET price = 3500
 WHERE name = '아메리카노'
 RETURNING name, price;  -- SQLite 3.35 이상에서 변경된 메뉴와 가격을 바로 확인합니다.
+
+-- 14. 11번 고객의 주문 기록이 없을 때만 해당 고객을 삭제합니다.
+DELETE FROM customers
+WHERE customer_id = 11
+  AND NOT EXISTS (SELECT 1 FROM orders WHERE orders.customer_id = customers.customer_id)
+RETURNING customer_id, name;  -- SQLite 3.35 이상에서 삭제된 고객을 바로 확인합니다.

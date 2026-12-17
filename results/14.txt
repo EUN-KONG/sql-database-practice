@@ -1,0 +1,2 @@
+customer_id|name
+11|신예린
