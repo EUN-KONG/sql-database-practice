@@ -22,3 +22,9 @@ FROM orders
 WHERE ordered_at >= '2026-12-01 00:00:00'
   AND ordered_at < '2026-12-04 00:00:00'
 ORDER BY ordered_at, order_id;
+
+-- 05. 고객 번호가 같은 주문과 고객을 연결해 주문별 고객 이름과 주문 시각을 조회합니다.
+SELECT orders.order_id, customers.name AS customer_name, orders.ordered_at
+FROM orders
+INNER JOIN customers ON orders.customer_id = customers.customer_id
+ORDER BY orders.order_id;
