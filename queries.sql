@@ -78,3 +78,9 @@ INNER JOIN (
 ) AS order_totals ON customers.customer_id = order_totals.customer_id
 GROUP BY customers.customer_id, customers.name
 ORDER BY customers.customer_id;
+
+-- 12. 괄호 안의 서브쿼리로 전체 메뉴의 평균 가격을 구하고, 그보다 비싼 메뉴만 조회합니다.
+SELECT name, price
+FROM menu_items
+WHERE price > (SELECT AVG(price) FROM menu_items)
+ORDER BY price DESC, menu_id;
