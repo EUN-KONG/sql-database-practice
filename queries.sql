@@ -96,3 +96,6 @@ DELETE FROM customers
 WHERE customer_id = 11
   AND NOT EXISTS (SELECT 1 FROM orders WHERE orders.customer_id = customers.customer_id)
 RETURNING customer_id, name;  -- SQLite 3.35 이상에서 삭제된 고객을 바로 확인합니다.
+
+-- 15. 기간별 주문 조회에서 모든 주문을 훑지 않고 해당 기간을 찾도록 주문 시각에 인덱스를 만듭니다.
+CREATE INDEX idx_orders_ordered_at ON orders(ordered_at);

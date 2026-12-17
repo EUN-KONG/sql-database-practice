@@ -1,0 +1,4 @@
+seq|name|unique|origin|partial
+0|idx_orders_ordered_at|0|c|0
+QUERY PLAN
+`--SEARCH orders USING INDEX idx_orders_ordered_at (ordered_at>? AND ordered_at<?)
