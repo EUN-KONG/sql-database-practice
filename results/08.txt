@@ -1,0 +1,5 @@
+order_id|customer_name|quantity
+1|김하늘|2
+4|김하늘|1
+9|이서준|3
+12|김하늘|1

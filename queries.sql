@@ -42,3 +42,12 @@ FROM customers
 LEFT JOIN orders ON customers.customer_id = orders.customer_id
 WHERE orders.order_id IS NULL
 ORDER BY customers.customer_id;
+
+-- 08. 네 테이블을 연결해 아메리카노를 주문한 고객 이름과 주문별 수량을 조회합니다.
+SELECT orders.order_id, customers.name AS customer_name, order_items.quantity
+FROM orders
+INNER JOIN customers ON orders.customer_id = customers.customer_id
+INNER JOIN order_items ON orders.order_id = order_items.order_id
+INNER JOIN menu_items ON order_items.menu_id = menu_items.menu_id
+WHERE menu_items.name = '아메리카노'
+ORDER BY orders.order_id;
