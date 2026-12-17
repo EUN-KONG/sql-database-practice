@@ -84,3 +84,9 @@ SELECT name, price
 FROM menu_items
 WHERE price > (SELECT AVG(price) FROM menu_items)
 ORDER BY price DESC, menu_id;
+
+-- 13. 아메리카노의 현재 가격을 3,500원으로 변경합니다.
+UPDATE menu_items
+SET price = 3500
+WHERE name = '아메리카노'
+RETURNING name, price;  -- SQLite 3.35 이상에서 변경된 메뉴와 가격을 바로 확인합니다.
