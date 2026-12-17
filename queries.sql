@@ -15,3 +15,10 @@ SELECT name, price
 FROM menu_items
 WHERE name LIKE '%라테%'
 ORDER BY menu_id;
+
+-- 04. 2026년 12월 1일부터 3일까지의 주문을 조회합니다. 3일 전체를 포함하려고 4일 자정 전까지 선택합니다.
+SELECT order_id, customer_id, ordered_at
+FROM orders
+WHERE ordered_at >= '2026-12-01 00:00:00'
+  AND ordered_at < '2026-12-04 00:00:00'
+ORDER BY ordered_at, order_id;
